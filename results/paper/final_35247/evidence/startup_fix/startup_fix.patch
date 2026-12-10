@@ -1,0 +1,13 @@
+diff --git a/src/cosma/environment_variables.cpp b/src/cosma/environment_variables.cpp
+index f60e171..ad51f72 100644
+--- a/src/cosma/environment_variables.cpp
++++ b/src/cosma/environment_variables.cpp
+@@ -99,7 +99,7 @@ double cosma::get_memory_pool_amortization() {
+ }
+ 
+ int cosma::get_min_local_dimension() {
+-    return get_int_env_var(env_var_names::min_local_dimension,
++    return get_int_env_var("COSMA_MIN_LOCAL_DIMENSION",
+                            env_var_defaults::min_local_dimension);
+ }
+ 

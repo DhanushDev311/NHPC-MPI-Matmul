@@ -1,0 +1,15 @@
+Verified: 80/80 performance timings match original log; 8 configurations; 10 correctness messages; empty stderr; job exit 0.
+Native 256x256 tests launched P=4 and P=8 but selected one internal processor in both cases.
+Performance counts exclude correctness-run timings. Reported indices are descending timing order, not trial chronology.
+N P COSMA(ms) ScaLAPACK(ms) ScaLAPACK/COSMA median ratio
+512 4 4 4 1.0000
+1024 4 25 23 0.9200
+2048 4 148 131 0.8851
+4096 4 991 979 0.9879
+512 8 3 2 0.6667
+1024 8 19 18 0.9474
+2048 8 97 89 0.9175
+4096 8 574 580 1.0105
+
+Nominal throughput uses 2*N^3 operations divided by reported median time; not measured hardware FLOP counters. P=4 to P=8 speedup is not a one-rank baseline and also changes the process grid.
+Single compute node; millisecond quantization; five ordered reported values per algorithm; no separate warmup or randomized ordering in this job; no statistical superiority claim.

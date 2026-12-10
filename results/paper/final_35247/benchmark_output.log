@@ -1,0 +1,1063 @@
+===== EXPERIMENT ENVIRONMENT =====
+Fri Dec  4 16:55:09 IST 2026
+compute00.local
+student3
+Architecture:          x86_64
+CPU op-mode(s):        32-bit, 64-bit
+Byte Order:            Little Endian
+CPU(s):                40
+On-line CPU(s) list:   0-39
+Thread(s) per core:    2
+Core(s) per socket:    10
+Socket(s):             2
+NUMA node(s):          2
+Vendor ID:             GenuineIntel
+CPU family:            6
+Model:                 79
+Model name:            Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz
+Stepping:              1
+CPU MHz:               1271.273
+CPU max MHz:           3100.0000
+CPU min MHz:           1200.0000
+BogoMIPS:              4389.32
+Virtualization:        VT-x
+L1d cache:             32K
+L1i cache:             32K
+L2 cache:              256K
+L3 cache:              25600K
+NUMA node0 CPU(s):     0-9,20-29
+NUMA node1 CPU(s):     10-19,30-39
+Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb cat_l3 cdp_l3 intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts
+              total        used        free      shared  buff/cache   available
+Mem:           125G        1.4G         47G         89M         77G        123G
+Swap:           63G         55M         63G
+Intel(R) MPI Library for Linux* OS, Version 2018 Update 2 Build 20180125 (id: 18157)
+Copyright 2003-2018 Intel Corporation.
+PBS JOB: 35247.master.local
+COSMA VERSION: v2.5.1
+COSMA COMMIT: ff73093d2f6c83710f0473724c436d3a8c0d70be
+===== ALLOCATED RESOURCES =====
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+===== PROCESS PLACEMENT =====
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+===== RUNTIME LIBRARIES =====
+	linux-vdso.so.1 =>  (0x00007fff7a9e8000)
+	libmpicxx.so.12 => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/libmpicxx.so.12 (0x00002b7694c29000)
+	libmpi.so.12 => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/release_mt/libmpi.so.12 (0x00002b7694e4a000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00002b7695ad8000)
+	librt.so.1 => /lib64/librt.so.1 (0x00002b7695cdc000)
+	libgomp.so.1 => /lib64/libgomp.so.1 (0x00002b7695ee5000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00002b769610b000)
+	libmkl_intel_lp64.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so (0x00002b7696327000)
+	libmkl_gnu_thread.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_gnu_thread.so (0x00002b7696e15000)
+	libmkl_core.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_core.so (0x00002b7698528000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x00002b769c531000)
+	libm.so.6 => /lib64/libm.so.6 (0x00002b769c83a000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00002b769cb3c000)
+	libc.so.6 => /lib64/libc.so.6 (0x00002b769cd52000)
+	/lib64/ld-linux-x86-64.so.2 (0x0000556001a07000)
+	linux-vdso.so.1 =>  (0x00007ffe8cf31000)
+	libmkl_scalapack_lp64.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_scalapack_lp64.so (0x00002b7d8df79000)
+	libmpicxx.so.12 => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/libmpicxx.so.12 (0x00002b7d8e879000)
+	libmpi.so.12 => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/release_mt/libmpi.so.12 (0x00002b7d8ea99000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00002b7d8f727000)
+	librt.so.1 => /lib64/librt.so.1 (0x00002b7d8f92c000)
+	libgomp.so.1 => /lib64/libgomp.so.1 (0x00002b7d8fb34000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00002b7d8fd5a000)
+	libmkl_intel_lp64.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so (0x00002b7d8ff77000)
+	libmkl_gnu_thread.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_gnu_thread.so (0x00002b7d90a64000)
+	libmkl_core.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_core.so (0x00002b7d92177000)
+	libmkl_blacs_intelmpi_lp64.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_blacs_intelmpi_lp64.so (0x00002b7d96181000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x00002b7d963c3000)
+	libm.so.6 => /lib64/libm.so.6 (0x00002b7d966cb000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00002b7d969ce000)
+	libc.so.6 => /lib64/libc.so.6 (0x00002b7d96be4000)
+	/lib64/ld-linux-x86-64.so.2 (0x00005624d2bb1000)
+===== NATIVE COSMA CORRECTNESS =====
+Native COSMA test: P=4
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Strategy = Matrix dimensions (m, n, k) = (256, 256, 256)
+Number of processors: 1
+Overlap of communication and computation: OFF.
+Divisions strategy: 
+Required memory per rank (in #elements): 49152
+Available memory per rank (in #elements): not specified (assumed: infinite)
+
+Result is OK
+Result is OK
+Result is CORRECT!
+Native COSMA test: P=8
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(cosma_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Strategy = Matrix dimensions (m, n, k) = (256, 256, 256)
+Number of processors: 1
+Overlap of communication and computation: OFF.
+Divisions strategy: 
+Required memory per rank (in #elements): 24576
+Available memory per rank (in #elements): not specified (assumed: infinite)
+
+Result is OK
+Result is OK
+Result is CORRECT!
+===== COSMA VS SCALAPACK =====
+===== BEGIN CONFIG N=512 P=4 GRID=2,2 =====
+===== CORRECTNESS CHECK =====
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 512 x 512
+B = 512 x 512
+C = 512 x 512
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 512
+n = 512
+k = 512
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 2
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 256
+lld_b = 256
+lld_c = 256
+=============================
+
+COSMA TIMES [ms] = 15 
+SCALAPACK TIMES [ms] = 7 
+Result is CORRECT!
+===== FIVE PERFORMANCE REPETITIONS =====
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 512 x 512
+B = 512 x 512
+C = 512 x 512
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 512
+n = 512
+k = 512
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 2
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 256
+lld_b = 256
+lld_c = 256
+=============================
+
+COSMA TIMES [ms] = 17 5 4 4 4 
+SCALAPACK TIMES [ms] = 7 4 4 3 3 
+===== END CONFIG N=512 P=4 =====
+===== BEGIN CONFIG N=1024 P=4 GRID=2,2 =====
+===== CORRECTNESS CHECK =====
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 1024 x 1024
+B = 1024 x 1024
+C = 1024 x 1024
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 1024
+n = 1024
+k = 1024
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 2
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 512
+lld_b = 512
+lld_c = 512
+=============================
+
+COSMA TIMES [ms] = 53 
+SCALAPACK TIMES [ms] = 31 
+Result is CORRECT!
+===== FIVE PERFORMANCE REPETITIONS =====
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 1024 x 1024
+B = 1024 x 1024
+C = 1024 x 1024
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 1024
+n = 1024
+k = 1024
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 2
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 512
+lld_b = 512
+lld_c = 512
+=============================
+
+COSMA TIMES [ms] = 51 27 25 25 25 
+SCALAPACK TIMES [ms] = 30 23 23 23 23 
+===== END CONFIG N=1024 P=4 =====
+===== BEGIN CONFIG N=2048 P=4 GRID=2,2 =====
+===== CORRECTNESS CHECK =====
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 2048 x 2048
+B = 2048 x 2048
+C = 2048 x 2048
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 2048
+n = 2048
+k = 2048
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 2
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 1024
+lld_b = 1024
+lld_c = 1024
+=============================
+
+COSMA TIMES [ms] = 223 
+SCALAPACK TIMES [ms] = 163 
+Result is CORRECT!
+===== FIVE PERFORMANCE REPETITIONS =====
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 2048 x 2048
+B = 2048 x 2048
+C = 2048 x 2048
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 2048
+n = 2048
+k = 2048
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 2
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 1024
+lld_b = 1024
+lld_c = 1024
+=============================
+
+COSMA TIMES [ms] = 221 179 148 148 147 
+SCALAPACK TIMES [ms] = 164 143 131 131 130 
+===== END CONFIG N=2048 P=4 =====
+===== BEGIN CONFIG N=4096 P=4 GRID=2,2 =====
+===== CORRECTNESS CHECK =====
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 4096 x 4096
+B = 4096 x 4096
+C = 4096 x 4096
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 4096
+n = 4096
+k = 4096
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 2
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 2048
+lld_b = 2048
+lld_c = 2048
+=============================
+
+COSMA TIMES [ms] = 1204 
+SCALAPACK TIMES [ms] = 983 
+Result is CORRECT!
+===== FIVE PERFORMANCE REPETITIONS =====
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 4096 x 4096
+B = 4096 x 4096
+C = 4096 x 4096
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 4096
+n = 4096
+k = 4096
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 2
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 2048
+lld_b = 2048
+lld_c = 2048
+=============================
+
+COSMA TIMES [ms] = 1199 992 991 990 990 
+SCALAPACK TIMES [ms] = 995 980 979 978 978 
+===== END CONFIG N=4096 P=4 =====
+===== BEGIN CONFIG N=512 P=8 GRID=2,4 =====
+===== CORRECTNESS CHECK =====
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 512 x 512
+B = 512 x 512
+C = 512 x 512
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 512
+n = 512
+k = 512
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 4
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 256
+lld_b = 256
+lld_c = 256
+=============================
+
+COSMA TIMES [ms] = 19 
+SCALAPACK TIMES [ms] = 5 
+Result is CORRECT!
+===== FIVE PERFORMANCE REPETITIONS =====
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 512 x 512
+B = 512 x 512
+C = 512 x 512
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 512
+n = 512
+k = 512
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 4
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 256
+lld_b = 256
+lld_c = 256
+=============================
+
+COSMA TIMES [ms] = 12 3 3 3 3 
+SCALAPACK TIMES [ms] = 6 3 2 2 2 
+===== END CONFIG N=512 P=8 =====
+===== BEGIN CONFIG N=1024 P=8 GRID=2,4 =====
+===== CORRECTNESS CHECK =====
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 1024 x 1024
+B = 1024 x 1024
+C = 1024 x 1024
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 1024
+n = 1024
+k = 1024
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 4
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 512
+lld_b = 512
+lld_c = 512
+=============================
+
+COSMA TIMES [ms] = 38 
+SCALAPACK TIMES [ms] = 20 
+Result is CORRECT!
+===== FIVE PERFORMANCE REPETITIONS =====
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 1024 x 1024
+B = 1024 x 1024
+C = 1024 x 1024
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 1024
+n = 1024
+k = 1024
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 4
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 512
+lld_b = 512
+lld_c = 512
+=============================
+
+COSMA TIMES [ms] = 34 21 19 19 18 
+SCALAPACK TIMES [ms] = 21 19 18 16 15 
+===== END CONFIG N=1024 P=8 =====
+===== BEGIN CONFIG N=2048 P=8 GRID=2,4 =====
+===== CORRECTNESS CHECK =====
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 2048 x 2048
+B = 2048 x 2048
+C = 2048 x 2048
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 2048
+n = 2048
+k = 2048
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 4
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 1024
+lld_b = 1024
+lld_c = 1024
+=============================
+
+COSMA TIMES [ms] = 136 
+SCALAPACK TIMES [ms] = 90 
+Result is CORRECT!
+===== FIVE PERFORMANCE REPETITIONS =====
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 2048 x 2048
+B = 2048 x 2048
+C = 2048 x 2048
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 2048
+n = 2048
+k = 2048
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 4
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 1024
+lld_b = 1024
+lld_c = 1024
+=============================
+
+COSMA TIMES [ms] = 138 97 97 91 82 
+SCALAPACK TIMES [ms] = 90 90 89 75 75 
+===== END CONFIG N=2048 P=8 =====
+===== BEGIN CONFIG N=4096 P=8 GRID=2,4 =====
+===== CORRECTNESS CHECK =====
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+COSMA(pxgemm_miniapp.cpp): WARNING: correctness checking enabled, setting `n_rep` to 1.
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 4096 x 4096
+B = 4096 x 4096
+C = 4096 x 4096
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 4096
+n = 4096
+k = 4096
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 4
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 2048
+lld_b = 2048
+lld_c = 2048
+=============================
+
+COSMA TIMES [ms] = 729 
+SCALAPACK TIMES [ms] = 582 
+Result is CORRECT!
+===== FIVE PERFORMANCE REPETITIONS =====
+Running PDGEMM on the following problem:
+=============================
+      GLOBAL MAT. SIZES
+=============================
+A = 4096 x 4096
+B = 4096 x 4096
+C = 4096 x 4096
+=============================
+        SUBMATRICES
+=============================
+(ia, ja) = (1, 1)
+(ib, jb) = (1, 1)
+(ic, jc) = (1, 1)
+=============================
+      SUBMATRIX SIZES
+=============================
+m = 4096
+n = 4096
+k = 4096
+=============================
+      ADDITIONAL OPTIONS
+=============================
+alpha = 1
+beta = 0
+trans_a = N
+trans_b = N
+=============================
+         PROC GRID
+=============================
+grid = 2 x 4
+grid order = R
+=============================
+         PROC SRCS
+=============================
+P_SRC(A) = (0, 0)
+P_SRC(B) = (0, 0)
+P_SRC(C) = (0, 0)
+=============================
+          BLOCK SIZES
+=============================
+Blocks(A) = (128, 128)
+Blocks(B) = (128, 128)
+Blocks(C) = (128, 128)
+=============================
+          LEADING DIMS
+=============================
+lld_a = 2048
+lld_b = 2048
+lld_c = 2048
+=============================
+
+COSMA TIMES [ms] = 646 575 574 573 571 
+SCALAPACK TIMES [ms] = 584 584 580 578 578 
+===== END CONFIG N=4096 P=8 =====
+===== ALL 80 PERFORMANCE TIMINGS COMPLETED =====
+===== COSMA JOB EXIT STATUS: 0 =====

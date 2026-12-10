@@ -1,0 +1,48 @@
+Scanning dependencies of target costa
+[  3%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/block.cpp.o
+[  6%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/grid2D.cpp.o
+[  9%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/interval.cpp.o
+[ 12%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/scalapack_layout.cpp.o
+[ 16%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/communication_data.cpp.o
+[ 19%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/grid_cover.cpp.o
+[ 22%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/ranks_reordering.cpp.o
+[ 25%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/utils.cpp.o
+[ 29%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/transform.cpp.o
+[ 32%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/layout.cpp.o
+[ 35%] Linking CXX static library libcosta.a
+[ 35%] Built target costa
+Scanning dependencies of target cosma
+[ 38%] Building CXX object src/cosma/CMakeFiles/cosma.dir/buffer.cpp.o
+[ 41%] Building CXX object src/cosma/CMakeFiles/cosma.dir/blas.cpp.o
+[ 45%] Building CXX object src/cosma/CMakeFiles/cosma.dir/communicator.cpp.o
+[ 48%] Building CXX object src/cosma/CMakeFiles/cosma.dir/context.cpp.o
+[ 51%] Building CXX object src/cosma/CMakeFiles/cosma.dir/interval.cpp.o
+[ 54%] Building CXX object src/cosma/CMakeFiles/cosma.dir/layout.cpp.o
+[ 58%] Building CXX object src/cosma/CMakeFiles/cosma.dir/local_multiply.cpp.o
+[ 61%] Building CXX object src/cosma/CMakeFiles/cosma.dir/mapper.cpp.o
+[ 64%] Building CXX object src/cosma/CMakeFiles/cosma.dir/math_utils.cpp.o
+[ 67%] Building CXX object src/cosma/CMakeFiles/cosma.dir/matrix.cpp.o
+[ 70%] Building CXX object src/cosma/CMakeFiles/cosma.dir/memory_pool.cpp.o
+[ 74%] Building CXX object src/cosma/CMakeFiles/cosma.dir/multiply.cpp.o
+[ 77%] Building CXX object src/cosma/CMakeFiles/cosma.dir/one_sided_communicator.cpp.o
+[ 80%] Building CXX object src/cosma/CMakeFiles/cosma.dir/strategy.cpp.o
+[ 83%] Building CXX object src/cosma/CMakeFiles/cosma.dir/two_sided_communicator.cpp.o
+[ 87%] Building CXX object src/cosma/CMakeFiles/cosma.dir/cinterface.cpp.o
+[ 90%] Building CXX object src/cosma/CMakeFiles/cosma.dir/environment_variables.cpp.o
+[ 93%] Linking CXX static library libcosma.a
+[ 93%] Built target cosma
+Scanning dependencies of target cosma_miniapp
+[ 96%] Building CXX object miniapp/CMakeFiles/cosma_miniapp.dir/cosma_miniapp.cpp.o
+[100%] Linking CXX executable cosma_miniapp
+[100%] Built target cosma_miniapp
+[ 32%] Built target costa
+[ 85%] Built target cosma
+Scanning dependencies of target cosma_pxgemm_cpp
+[ 88%] Building CXX object src/cosma/CMakeFiles/cosma_pxgemm_cpp.dir/scalapack.cpp.o
+[ 91%] Building CXX object src/cosma/CMakeFiles/cosma_pxgemm_cpp.dir/cosma_pxgemm.cpp.o
+[ 94%] Linking CXX static library libcosma_pxgemm_cpp.a
+[ 94%] Built target cosma_pxgemm_cpp
+Scanning dependencies of target pxgemm_miniapp
+[ 97%] Building CXX object miniapp/CMakeFiles/pxgemm_miniapp.dir/pxgemm_miniapp.cpp.o
+[100%] Linking CXX executable pxgemm_miniapp
+[100%] Built target pxgemm_miniapp

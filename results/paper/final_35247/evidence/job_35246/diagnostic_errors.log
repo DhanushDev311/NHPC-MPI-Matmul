@@ -1,0 +1,2 @@
+/var/spool/pbs/mom_priv/jobs/35246.master.local.SC: line 86: 119979 Segmentation fault      "$@" > "$TMP_RUN/diagnostic.txt" 2>&1
+/var/spool/pbs/mom_priv/jobs/35246.master.local.SC: line 86: 119981 Segmentation fault      "$@" > "$TMP_RUN/diagnostic.txt" 2>&1

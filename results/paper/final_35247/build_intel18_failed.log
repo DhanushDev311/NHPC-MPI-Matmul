@@ -1,0 +1,113 @@
+Scanning dependencies of target costa
+[  3%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/grid2D.cpp.o
+[  6%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/block.cpp.o
+[  9%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/interval.cpp.o
+[ 12%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/scalapack_layout.cpp.o
+[ 16%] Building CXX object libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/communication_data.cpp.o
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp(167): error: invalid entity for this variable list in omp clause
+  #pragma omp parallel for shared(mpi_messages, workspace, offset_per_message, buffer)
+                                  ^
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(92): error: namespace "std" has no member "is_trivially_copyable"
+      static_assert(std::is_trivially_copyable<T>(),
+                         ^
+          detected during:
+            instantiation of "void costa::memory::transpose(int, int, const T *, int, T *, int, bool, T, T, bool, costa::memory::threads_workspace<T> &) [with T=double]" at line 333
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(92): error: type name is not allowed
+      static_assert(std::is_trivially_copyable<T>(),
+                                               ^
+          detected during:
+            instantiation of "void costa::memory::transpose(int, int, const T *, int, T *, int, bool, T, T, bool, costa::memory::threads_workspace<T> &) [with T=double]" at line 333
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(92): error: expected an expression
+      static_assert(std::is_trivially_copyable<T>(),
+                                                  ^
+          detected during:
+            instantiation of "void costa::memory::transpose(int, int, const T *, int, T *, int, bool, T, T, bool, costa::memory::threads_workspace<T> &) [with T=double]" at line 333
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(173): error: namespace "std" has no member "is_trivially_copyable"
+      static_assert(std::is_trivially_copyable<T>(),
+                         ^
+          detected during:
+            instantiation of "void costa::memory::transpose(int, int, const T *, int, T *, int, bool, T, T, bool, costa::memory::threads_workspace<T> &) [with T=double]" at line 333
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(173): error: type name is not allowed
+      static_assert(std::is_trivially_copyable<T>(),
+                                               ^
+          detected during:
+            instantiation of "void costa::memory::transpose(int, int, const T *, int, T *, int, bool, T, T, bool, costa::memory::threads_workspace<T> &) [with T=double]" at line 333
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(173): error: expected an expression
+      static_assert(std::is_trivially_copyable<T>(),
+                                                  ^
+          detected during:
+            instantiation of "void costa::memory::transpose(int, int, const T *, int, T *, int, bool, T, T, bool, costa::memory::threads_workspace<T> &) [with T=double]" at line 333
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(53): error: namespace "std" has no member "is_trivially_copyable"
+      static_assert(std::is_trivially_copyable<elem_type>(),
+                         ^
+          detected during:
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(53): error: type name is not allowed
+      static_assert(std::is_trivially_copyable<elem_type>(),
+                                               ^
+          detected during:
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(53): error: expected an expression
+      static_assert(std::is_trivially_copyable<elem_type>(),
+                                                          ^
+          detected during:
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(26): error: namespace "std" has no member "is_trivially_copyable"
+      static_assert(std::is_trivially_copyable<elem_type>(),
+                         ^
+          detected during:
+            instantiation of "void costa::memory::copy2D(int, int, const elem_type *, int, elem_type *, int, bool, elem_type, elem_type, bool) [with elem_type=double]" at line 341
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(26): error: type name is not allowed
+      static_assert(std::is_trivially_copyable<elem_type>(),
+                                               ^
+          detected during:
+            instantiation of "void costa::memory::copy2D(int, int, const elem_type *, int, elem_type *, int, bool, elem_type, elem_type, bool) [with elem_type=double]" at line 341
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/memory_utils.hpp(26): error: expected an expression
+      static_assert(std::is_trivially_copyable<elem_type>(),
+                                                          ^
+          detected during:
+            instantiation of "void costa::memory::copy2D(int, int, const elem_type *, int, elem_type *, int, bool, elem_type, elem_type, bool) [with elem_type=double]" at line 341
+            instantiation of "void costa::memory::copy_and_transform(int, int, const T *, int, bool, T *, int, bool, bool, bool, T, T, costa::memory::threads_workspace<T> &) [with T=double]" at line 186 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+            instantiation of "void costa::communication_data<T>::copy_to_buffer(costa::memory::threads_workspace<T> &) [with T=double]" at line 276 of "/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp"
+
+/home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp(195): error: invalid entity for this variable list in omp clause
+  #pragma omp parallel for shared(idx, package_ticks, mpi_messages, offset_per_message, buffer, workspace)
+                                       ^
+
+compilation aborted for /home/student4/BT2024155/COSMA_v2.5.1/libs/COSTA/src/costa/grid2grid/communication_data.cpp (code 2)
+gmake[3]: *** [libs/COSTA/src/costa/CMakeFiles/costa.dir/grid2grid/communication_data.cpp.o] Error 2
+gmake[3]: *** Waiting for unfinished jobs....
+gmake[2]: *** [libs/COSTA/src/costa/CMakeFiles/costa.dir/all] Error 2
+gmake[1]: *** [miniapp/CMakeFiles/cosma_miniapp.dir/rule] Error 2
+gmake: *** [cosma_miniapp] Error 2

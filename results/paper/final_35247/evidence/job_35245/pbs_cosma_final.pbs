@@ -1,0 +1,152 @@
+#!/bin/bash
+#PBS -N BT2024155_COSMA
+#PBS -q workq
+#PBS -l nodes=1:ppn=8
+#PBS -l walltime=00:30:00
+
+set -e
+
+PROJECT=/home/student4/BT2024155/COSMA_v2.5.1
+INTEL_ROOT=/opt/apps/intel/compilers_and_libraries_2018.2.199/linux
+
+MPI_ROOT="$INTEL_ROOT/mpi/intel64"
+MKLROOT="$INTEL_ROOT/mkl"
+
+cd "$PROJECT"
+
+if [ -r /opt/rh/devtoolset-9/enable ]; then
+    . /opt/rh/devtoolset-9/enable
+fi
+
+export PATH="$MPI_ROOT/bin:$PATH"
+
+export LD_LIBRARY_PATH="$MPI_ROOT/lib/release_mt:$MPI_ROOT/lib:$MKLROOT/lib/intel64_lin:$INTEL_ROOT/compiler/lib/intel64_lin${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+export MKLROOT
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export MKL_DYNAMIC=FALSE
+export OMP_DYNAMIC=FALSE
+export OPENBLAS_NUM_THREADS=1
+export LC_ALL=C
+
+set -u
+
+COSMA="$PROJECT/build_gcc9/miniapp/cosma_miniapp"
+PXGEMM="$PROJECT/build_gcc9/miniapp/pxgemm_miniapp"
+
+TMP_RUN=$(mktemp -d /tmp/BT2024155_cosma.XXXXXX)
+
+finish() {
+    status=$?
+    trap - 0
+    rm -rf -- "$TMP_RUN"
+    echo "===== COSMA JOB EXIT STATUS: $status ====="
+    exit "$status"
+}
+
+trap finish 0
+
+echo "===== EXPERIMENT ENVIRONMENT ====="
+date
+hostname
+whoami
+lscpu
+free -h
+mpirun --version
+
+echo "PBS JOB: ${PBS_JOBID:-unknown}"
+echo "COSMA VERSION: v2.5.1"
+echo "COSMA COMMIT: ff73093d2f6c83710f0473724c436d3a8c0d70be"
+
+echo "===== ALLOCATED RESOURCES ====="
+cat "$PBS_NODEFILE"
+test "$(wc -l < "$PBS_NODEFILE")" -ge 8
+
+echo "===== PROCESS PLACEMENT ====="
+mpirun -np 8 hostname
+
+echo "===== RUNTIME LIBRARIES ====="
+
+for exe in "$COSMA" "$PXGEMM"
+do
+    test -x "$exe"
+    ldd "$exe" > "$TMP_RUN/ldd.txt"
+    cat "$TMP_RUN/ldd.txt"
+
+    if grep -q 'not found' "$TMP_RUN/ldd.txt"; then
+        exit 1
+    fi
+done
+
+echo "===== NATIVE COSMA CORRECTNESS ====="
+
+for p in 4 8
+do
+    echo "Native COSMA test: P=$p"
+
+    mpirun -np "$p" "$COSMA" \
+        -m 256 -n 256 -k 256 \
+        --test > "$TMP_RUN/native.txt" 2>&1 \
+        || { cat "$TMP_RUN/native.txt"; exit 1; }
+
+    cat "$TMP_RUN/native.txt"
+
+    grep -q 'Result is CORRECT!' "$TMP_RUN/native.txt"
+done
+
+echo "===== COSMA VS SCALAPACK ====="
+
+for p in 4 8
+do
+    if [ "$p" -eq 4 ]; then
+        grid=2,2
+    else
+        grid=2,4
+    fi
+
+    for n in 512 1024 2048 4096
+    do
+        echo "===== BEGIN CONFIG N=$n P=$p GRID=$grid ====="
+
+        echo "===== CORRECTNESS CHECK ====="
+
+        mpirun -np "$p" "$PXGEMM" \
+            -m "$n" -n "$n" -k "$n" \
+            -p "$grid" \
+            --algorithm both \
+            --test > "$TMP_RUN/check.txt" 2>&1 \
+            || { cat "$TMP_RUN/check.txt"; exit 1; }
+
+        cat "$TMP_RUN/check.txt"
+
+        grep -q 'Result is CORRECT!' "$TMP_RUN/check.txt"
+
+        echo "===== FIVE PERFORMANCE REPETITIONS ====="
+
+        mpirun -np "$p" "$PXGEMM" \
+            -m "$n" -n "$n" -k "$n" \
+            -p "$grid" \
+            -r 5 \
+            --algorithm both \
+            > "$TMP_RUN/timing.txt" 2>&1 \
+            || { cat "$TMP_RUN/timing.txt"; exit 1; }
+
+        cat "$TMP_RUN/timing.txt"
+
+        awk '
+        /^COSMA TIMES \[ms\] = / {
+            if (NF == 9) c++
+        }
+        /^SCALAPACK TIMES \[ms\] = / {
+            if (NF == 9) s++
+        }
+        END {
+            exit !(c == 1 && s == 1)
+        }' "$TMP_RUN/timing.txt"
+
+        echo "===== END CONFIG N=$n P=$p ====="
+    done
+done
+
+echo "===== ALL 80 PERFORMANCE TIMINGS COMPLETED ====="

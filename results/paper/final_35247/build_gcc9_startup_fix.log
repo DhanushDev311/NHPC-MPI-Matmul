@@ -1,0 +1,12 @@
+[ 35%] Built target costa
+Scanning dependencies of target cosma
+[ 38%] Building CXX object src/cosma/CMakeFiles/cosma.dir/environment_variables.cpp.o
+[ 41%] Linking CXX static library libcosma.a
+[ 93%] Built target cosma
+[ 96%] Linking CXX executable cosma_miniapp
+[100%] Built target cosma_miniapp
+[ 32%] Built target costa
+[ 85%] Built target cosma
+[ 94%] Built target cosma_pxgemm_cpp
+[ 97%] Linking CXX executable pxgemm_miniapp
+[100%] Built target pxgemm_miniapp

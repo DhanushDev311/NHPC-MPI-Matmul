@@ -1,0 +1,34 @@
+Verified: 75 Week 3 and 30 Week 4 measured trials.
+
+Week 3: P=4 median ms / MPI strong scaling speedup
+256 block 7.634 1.61x
+256 row 7.110 1.51x
+512 block 46.973 1.86x
+512 row 42.642 1.89x
+1024 block 340.690 2.37x
+1024 row 356.682 2.05x
+
+Week 4: median ms
+256 4 8.453
+256 8 6.352
+512 4 45.251
+512 8 37.475
+1024 4 294.649
+1024 8 267.364
+
+Week 5: 60/60 measured trials correct; max error 0; 12 configurations; P=4, panel=64
+M,N,K | grid | median kernel ms | modeled payload MiB | max buffers MiB
+512,512,512 | 1x2x2 | 53.514 | 4.000 | 2.375
+512,512,512 | 2x1x2 | 45.611 | 4.000 | 2.375
+512,512,512 | 2x2x1 | 55.752 | 4.000 | 1.250
+512,1024,1024 | 1x2x2 | 155.437 | 8.000 | 4.500
+512,1024,1024 | 2x1x2 | 159.126 | 12.000 | 4.625
+512,1024,1024 | 2x2x1 | 183.884 | 12.000 | 2.375
+1024,512,1024 | 1x2x2 | 183.388 | 12.000 | 4.625
+1024,512,1024 | 2x1x2 | 163.335 | 8.000 | 4.500
+1024,512,1024 | 2x2x1 | 182.794 | 12.000 | 2.375
+1024,1024,1024 | 1x2x2 | 316.826 | 16.000 | 8.750
+1024,1024,1024 | 2x1x2 | 312.465 | 16.000 | 8.750
+1024,1024,1024 | 2x2x1 | 355.256 | 16.000 | 4.500
+Total: 165 measured trials, 33 configurations. Model bytes are not measured network traffic.
+Week 5 kernel timing excludes validation/gather and is not directly comparable with Week 3/4 total MPI timing.

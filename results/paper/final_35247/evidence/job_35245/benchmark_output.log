@@ -1,0 +1,111 @@
+===== EXPERIMENT ENVIRONMENT =====
+Fri Dec  4 16:39:33 IST 2026
+compute00.local
+student3
+Architecture:          x86_64
+CPU op-mode(s):        32-bit, 64-bit
+Byte Order:            Little Endian
+CPU(s):                40
+On-line CPU(s) list:   0-39
+Thread(s) per core:    2
+Core(s) per socket:    10
+Socket(s):             2
+NUMA node(s):          2
+Vendor ID:             GenuineIntel
+CPU family:            6
+Model:                 79
+Model name:            Intel(R) Xeon(R) CPU E5-2630 v4 @ 2.20GHz
+Stepping:              1
+CPU MHz:               1247.984
+CPU max MHz:           3100.0000
+CPU min MHz:           1200.0000
+BogoMIPS:              4389.32
+Virtualization:        VT-x
+L1d cache:             32K
+L1i cache:             32K
+L2 cache:              256K
+L3 cache:              25600K
+NUMA node0 CPU(s):     0-9,20-29
+NUMA node1 CPU(s):     10-19,30-39
+Flags:                 fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc aperfmperf eagerfpu pni pclmulqdq dtes64 monitor ds_cpl vmx smx est tm2 ssse3 fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch epb cat_l3 cdp_l3 intel_pt tpr_shadow vnmi flexpriority ept vpid fsgsbase tsc_adjust bmi1 hle avx2 smep bmi2 erms invpcid rtm cqm rdt_a rdseed adx smap xsaveopt cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local dtherm ida arat pln pts
+              total        used        free      shared  buff/cache   available
+Mem:           125G        1.3G         47G         89M         77G        123G
+Swap:           63G         55M         63G
+Intel(R) MPI Library for Linux* OS, Version 2018 Update 2 Build 20180125 (id: 18157)
+Copyright 2003-2018 Intel Corporation.
+PBS JOB: 35245.master.local
+COSMA VERSION: v2.5.1
+COSMA COMMIT: ff73093d2f6c83710f0473724c436d3a8c0d70be
+===== ALLOCATED RESOURCES =====
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+===== PROCESS PLACEMENT =====
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+===== RUNTIME LIBRARIES =====
+	linux-vdso.so.1 =>  (0x00007ffeeb7fb000)
+	libmpicxx.so.12 => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/libmpicxx.so.12 (0x00002abd8df95000)
+	libmpi.so.12 => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/release_mt/libmpi.so.12 (0x00002abd8e1b6000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00002abd8ee44000)
+	librt.so.1 => /lib64/librt.so.1 (0x00002abd8f048000)
+	libgomp.so.1 => /lib64/libgomp.so.1 (0x00002abd8f251000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00002abd8f477000)
+	libmkl_intel_lp64.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so (0x00002abd8f693000)
+	libmkl_gnu_thread.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_gnu_thread.so (0x00002abd90181000)
+	libmkl_core.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_core.so (0x00002abd91894000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x00002abd9589d000)
+	libm.so.6 => /lib64/libm.so.6 (0x00002abd95ba6000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00002abd95ea8000)
+	libc.so.6 => /lib64/libc.so.6 (0x00002abd960be000)
+	/lib64/ld-linux-x86-64.so.2 (0x00005594045f3000)
+	linux-vdso.so.1 =>  (0x00007ffc7cfbf000)
+	libmkl_scalapack_lp64.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_scalapack_lp64.so (0x00002aed62008000)
+	libmpicxx.so.12 => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/libmpicxx.so.12 (0x00002aed62908000)
+	libmpi.so.12 => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/release_mt/libmpi.so.12 (0x00002aed62b28000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00002aed637b6000)
+	librt.so.1 => /lib64/librt.so.1 (0x00002aed639bb000)
+	libgomp.so.1 => /lib64/libgomp.so.1 (0x00002aed63bc3000)
+	libpthread.so.0 => /lib64/libpthread.so.0 (0x00002aed63de9000)
+	libmkl_intel_lp64.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_intel_lp64.so (0x00002aed64006000)
+	libmkl_gnu_thread.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_gnu_thread.so (0x00002aed64af3000)
+	libmkl_core.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_core.so (0x00002aed66206000)
+	libmkl_blacs_intelmpi_lp64.so => /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/lib/intel64_lin/libmkl_blacs_intelmpi_lp64.so (0x00002aed6a210000)
+	libstdc++.so.6 => /lib64/libstdc++.so.6 (0x00002aed6a452000)
+	libm.so.6 => /lib64/libm.so.6 (0x00002aed6a75a000)
+	libgcc_s.so.1 => /lib64/libgcc_s.so.1 (0x00002aed6aa5d000)
+	libc.so.6 => /lib64/libc.so.6 (0x00002aed6ac73000)
+	/lib64/ld-linux-x86-64.so.2 (0x000055cd1d796000)
+===== NATIVE COSMA CORRECTNESS =====
+Native COSMA test: P=4
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 119871 RUNNING AT compute00.local
+=   EXIT CODE: 11
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+
+===================================================================================
+=   BAD TERMINATION OF ONE OF YOUR APPLICATION PROCESSES
+=   PID 119874 RUNNING AT compute00.local
+=   EXIT CODE: 11
+=   CLEANING UP REMAINING PROCESSES
+=   YOU CAN IGNORE THE BELOW CLEANUP MESSAGES
+===================================================================================
+   Intel(R) MPI Library troubleshooting guide:
+      https://software.intel.com/node/561764
+===================================================================================
+===== COSMA JOB EXIT STATUS: 1 =====

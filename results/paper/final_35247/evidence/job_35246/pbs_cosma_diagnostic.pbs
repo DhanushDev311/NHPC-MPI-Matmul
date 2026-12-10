@@ -1,0 +1,134 @@
+#!/bin/bash
+#PBS -N BT2024155_COSMA
+#PBS -q workq
+#PBS -l nodes=1:ppn=8
+#PBS -l walltime=00:30:00
+
+set -e
+
+PROJECT=/home/student4/BT2024155/COSMA_v2.5.1
+INTEL_ROOT=/opt/apps/intel/compilers_and_libraries_2018.2.199/linux
+
+MPI_ROOT="$INTEL_ROOT/mpi/intel64"
+MKLROOT="$INTEL_ROOT/mkl"
+
+cd "$PROJECT"
+
+if [ -r /opt/rh/devtoolset-9/enable ]; then
+    . /opt/rh/devtoolset-9/enable
+fi
+
+export PATH="$MPI_ROOT/bin:$PATH"
+
+export LD_LIBRARY_PATH="$MPI_ROOT/lib/release_mt:$MPI_ROOT/lib:$MKLROOT/lib/intel64_lin:$INTEL_ROOT/compiler/lib/intel64_lin${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+
+export MKLROOT
+export OMP_NUM_THREADS=1
+export MKL_NUM_THREADS=1
+export MKL_DYNAMIC=FALSE
+export OMP_DYNAMIC=FALSE
+export OPENBLAS_NUM_THREADS=1
+export LC_ALL=C
+
+set -u
+
+COSMA="$PROJECT/build_gcc9/miniapp/cosma_miniapp"
+PXGEMM="$PROJECT/build_gcc9/miniapp/pxgemm_miniapp"
+
+TMP_RUN=$(mktemp -d /tmp/BT2024155_cosma.XXXXXX)
+
+finish() {
+    status=$?
+    trap - 0
+    rm -rf -- "$TMP_RUN"
+    echo "===== COSMA JOB EXIT STATUS: $status ====="
+    exit "$status"
+}
+
+trap finish 0
+
+echo "===== EXPERIMENT ENVIRONMENT ====="
+date
+hostname
+whoami
+lscpu
+free -h
+mpirun --version
+
+echo "PBS JOB: ${PBS_JOBID:-unknown}"
+echo "COSMA VERSION: v2.5.1"
+echo "COSMA COMMIT: ff73093d2f6c83710f0473724c436d3a8c0d70be"
+
+echo "===== ALLOCATED RESOURCES ====="
+cat "$PBS_NODEFILE"
+test "$(wc -l < "$PBS_NODEFILE")" -ge 8
+
+echo "===== PROCESS PLACEMENT ====="
+mpirun -np 8 hostname
+
+echo "===== RUNTIME LIBRARIES ====="
+
+for exe in "$COSMA" "$PXGEMM"
+do
+    test -x "$exe"
+    ldd "$exe" > "$TMP_RUN/ldd.txt"
+    cat "$TMP_RUN/ldd.txt"
+
+    if grep -q 'not found' "$TMP_RUN/ldd.txt"; then
+        exit 1
+    fi
+done
+
+
+diagnose() {
+    label="$1"
+    shift
+
+    printf '\n===== %s =====\n' "$label"
+
+    if "$@" > "$TMP_RUN/diagnostic.txt" 2>&1; then
+        rc=0
+    else
+        rc=$?
+    fi
+
+    cat "$TMP_RUN/diagnostic.txt"
+    echo "DIAGNOSTIC EXIT STATUS: $rc"
+}
+
+ulimit -c 0
+
+diagnose "NATIVE HELP" \
+    "$COSMA" --help
+
+diagnose "PXGEMM HELP" \
+    "$PXGEMM" --help
+
+diagnose "NATIVE COSMA P=1" \
+    mpirun -np 1 "$COSMA" \
+    -m 256 -n 256 -k 256 -r 1
+
+diagnose "NATIVE COSMA P=4" \
+    mpirun -np 4 "$COSMA" \
+    -m 256 -n 256 -k 256 -r 1
+
+diagnose "NATIVE CORRECTNESS P=4" \
+    mpirun -np 4 "$COSMA" \
+    -m 256 -n 256 -k 256 --test=true
+
+diagnose "SCALAPACK ONLY P=4" \
+    mpirun -np 4 "$PXGEMM" \
+    -m 512 -n 512 -k 512 -p 2,2 \
+    --algorithm scalapack -r 1
+
+diagnose "COSMA PXGEMM ONLY P=4" \
+    mpirun -np 4 "$PXGEMM" \
+    -m 512 -n 512 -k 512 -p 2,2 \
+    --algorithm cosma -r 1
+
+diagnose "PXGEMM CORRECTNESS P=4" \
+    mpirun -np 4 "$PXGEMM" \
+    -m 512 -n 512 -k 512 -p 2,2 \
+    --algorithm both --test=true
+
+echo "===== ALL DIAGNOSTICS FINISHED ====="

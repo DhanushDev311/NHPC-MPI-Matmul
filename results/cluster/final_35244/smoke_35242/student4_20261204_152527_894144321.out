@@ -1,0 +1,112 @@
+===== JOB ENVIRONMENT =====
+Fri Dec  4 14:47:25 IST 2026
+compute00.local
+student3
+/home/student4/BT2024155/NHPC_MPI_Final
+PBS job: 35242.master.local
+===== ALLOCATED RESOURCES =====
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+===== MPI VERSION =====
+Intel(R) MPI Library for Linux* OS, Version 2018 Update 2 Build 20180125 (id: 18157)
+Copyright 2003-2018 Intel Corporation.
+===== MPI PROCESS PLACEMENT =====
+compute00.local
+compute00.local
+compute00.local
+compute00.local
+===== WEEK 1-2 TESTS =====
+Matrix size: 7 x 7
+MPI processes: 3
+Result check: PASS
+Sequential time: 0.000001 s
+Parallel time:   0.000066 s
+Speedup: 0.014440x
+Efficiency: 0.481348%
+Matrix size: 512 x 512
+MPI processes: 4
+Result check: PASS
+Sequential time: 0.121796 s
+Parallel time:   0.035007 s
+Speedup: 3.479187x
+Efficiency: 86.979670%
+===== WEEK 3 TESTS =====
+Algorithm: row
+Matrix: 512 x 512
+Processes: 4
+Correctness: PASS
+Sequential time (s): 0.132325888
+MPI total time (s): 0.034713984
+Max local compute time (s): 0.031838894
+Speedup (single-run estimate): 3.811890028
+Efficiency % (single-run estimate): 95.297250706
+Phase distribution max (s): 0.001262188; mean-rank (s): 0.000412226
+Phase broadcast max (s): 0.000986099; mean-rank (s): 0.000966489
+Phase compute max (s): 0.031838894; mean-rank (s): 0.028224230
+Phase collection max (s): 0.004817963; mean-rank (s): 0.001353264
+Phase communicator_setup max (s): 0.000000000; mean-rank (s): 0.000000000
+METRIC_CSV,row,512,4,1,0.132325888,0.034713984,0.001262188,0.000986099,0.031838894,0.004817963,0.000000000,0.000412226,0.000966489,0.028224230,0.001353264,0.000000000
+Algorithm: block
+Matrix: 512 x 512
+Processes: 4
+Correctness: PASS
+Sequential time (s): 0.109043121
+MPI total time (s): 0.037904978
+Max local compute time (s): 0.032552958
+Speedup (single-run estimate): 2.876749379
+Efficiency % (single-run estimate): 71.918734472
+Phase distribution max (s): 0.001699924; mean-rank (s): 0.001188755
+Phase broadcast max (s): 0.003086329; mean-rank (s): 0.001329899
+Phase compute max (s): 0.032552958; mean-rank (s): 0.031227410
+Phase collection max (s): 0.003067970; mean-rank (s): 0.000975549
+Phase communicator_setup max (s): 0.001124144; mean-rank (s): 0.000519812
+METRIC_CSV,block,512,4,1,0.109043121,0.037904978,0.001699924,0.003086329,0.032552958,0.003067970,0.001124144,0.001188755,0.001329899,0.031227410,0.000975549,0.000519812
+===== WEEK 4 TEST =====
+Algorithm: layered-2.5D-inspired
+Matrix: 256 x 256
+Grid: 2x2x1; processes: 4
+Correctness: PASS
+Sequential time (s): 0.020637035
+MPI total time (s): 0.006860018
+Speedup (single-run estimate): 3.008306398
+Efficiency % (single-run estimate): 75.207659959
+Max distribution (s): 0.000638008
+Max panel broadcasts (s): 0.001250029
+Max compute (s): 0.005689859
+Max inter-layer reduction (s): 0.000028133
+Max collection (s): 0.000868082
+Max communicator setup (s): 0.000524998
+LAYERED_CSV,256,2,1,4,1,0.020637035,0.006860018,0.000638008,0.001250029,0.005689859,0.000028133,0.000868082,0.000524998
+===== WEEK 5 TESTS =====
+Fixed-P grid: 1x1x1; P=1
+Correctness: PASS; max error=0.000000000
+Kernel total (s): 0.000048876
+Modeled logical broadcast bytes: 0
+Modeled logical reduction bytes: 0
+Max / aggregate timed numeric buffer bytes: 2176 / 2176
+GRID_CSV,8,12,16,1,1,1,4,1,1,0.000000000,0.000048876,0.000029802,0.000002146,0.000011206,0.000002861,0.000000954,0,0,2176,2176
+Fixed-P grid: 2x2x1; P=4
+Correctness: PASS; max error=0.000000000
+Kernel total (s): 0.000408173
+Modeled logical broadcast bytes: 2560
+Modeled logical reduction bytes: 0
+Max / aggregate timed numeric buffer bytes: 704 / 2816
+GRID_CSV,8,12,16,2,2,1,4,4,1,0.000000000,0.000408173,0.000234127,0.000002146,0.000157118,0.000001192,0.000016928,2560,0,704,2816
+Fixed-P grid: 1x2x2; P=4
+Correctness: PASS; max error=0.000000000
+Kernel total (s): 0.000422955
+Modeled logical broadcast bytes: 1024
+Modeled logical reduction bytes: 768
+Max / aggregate timed numeric buffer bytes: 1216 / 4096
+GRID_CSV,8,12,16,1,2,2,4,4,1,0.000000000,0.000422955,0.000216007,0.000000954,0.000175953,0.000001907,0.000179052,1024,768,1216,4096
+Fixed-P grid: 2x1x2; P=4
+Correctness: PASS; max error=0.000000000
+Kernel total (s): 0.000423908
+Modeled logical broadcast bytes: 1536
+Modeled logical reduction bytes: 768
+Max / aggregate timed numeric buffer bytes: 1280 / 4352
+GRID_CSV,8,12,16,2,1,2,4,4,1,0.000000000,0.000423908,0.000225067,0.000001907,0.000159979,0.000000954,0.000167131,1536,768,1280,4352
+All fixed-P grid correctness tests completed.
+===== ALL CLUSTER SMOKE TESTS COMPLETED =====

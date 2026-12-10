@@ -1,0 +1,4 @@
+matrix_n,mpi_processes,correctness,sequential_time_s,mpi_total_time_s,reported_speedup_x,reported_efficiency_percent,environment,measurement_note
+512,1,PASS,0.102272,0.114741,0.891328,89.132806,VS Code Ubuntu WSL,single observed screenshot run
+512,2,PASS,0.163513,0.071039,2.301735,115.086757,VS Code Ubuntu WSL,single observed screenshot run
+512,4,PASS,0.170387,0.065293,2.60959,65.239758,VS Code Ubuntu WSL,single observed screenshot run

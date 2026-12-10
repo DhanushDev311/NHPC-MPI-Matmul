@@ -1,0 +1,40 @@
+-- Selected BLAS backend for COSMA: MKL
+-- Selected SCALAPACK backend for COSMA: MKL
+-- The BLAS backend that SCALAPACK is linked to: MKL
+-- The CXX compiler identification is Intel 18.0.2.20180210
+-- The C compiler identification is Intel 18.0.2.20180210
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/bin/intel64/icpc - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/bin/intel64/icc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Found MPI_C: /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/release_mt/libmpi.so (found version "3.1") 
+-- Found MPI_CXX: /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64/lib/libmpicxx.so (found version "3.1") 
+-- Found MPI: TRUE (found version "3.1")  
+-- cxxopts version 2.2.0
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Failed
+-- Looking for pthread_create in pthreads
+-- Looking for pthread_create in pthreads - not found
+-- Looking for pthread_create in pthread
+-- Looking for pthread_create in pthread - found
+-- Found Threads: TRUE  
+-- Found MPI: TRUE (found version "3.1") found components: CXX 
+-- Found OpenMP_CXX: -qopenmp (found version "5.0") 
+-- Found OpenMP: TRUE (found version "5.0") found components: CXX 
+-- Found MKL: /opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mkl/include  
+-- Found OpenMP_CXX: -qopenmp (found version "5.0") 
+-- Found OpenMP_CXX: -qopenmp (found version "5.0") 
+-- Selected ScaLAPACK backend for COSTA: MKL
+-- Found OpenMP_CXX: -qopenmp (found version "5.0") 
+-- Found OpenMP_CXX: -qopenmp (found version "5.0") 
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /home/student4/BT2024155/COSMA_v2.5.1/build

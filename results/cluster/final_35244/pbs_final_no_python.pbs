@@ -1,0 +1,226 @@
+#!/bin/sh
+#PBS -N BT2024155_final_shell
+#PBS -q workq
+#PBS -l nodes=1:ppn=8
+#PBS -l walltime=00:30:00
+
+set -eu
+PROJECT=${NHPC_PROJECT:-/home/student4/BT2024155/NHPC_MPI_Final}
+cd "$PROJECT"
+MPI_ROOT=/opt/apps/intel/compilers_and_libraries_2018.2.199/linux/mpi/intel64
+export PATH="$MPI_ROOT/bin:$PATH"
+export LD_LIBRARY_PATH="$MPI_ROOT/lib/release_mt:$MPI_ROOT/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+TMP_RUN=$(mktemp -d /tmp/BT2024155.XXXXXX)
+finish() {
+    status=$?
+    trap - 0
+    set +e
+    for name in baselines.csv fixed_p4.csv layered.csv fixed_p8.csv; do
+        if [ -f "$TMP_RUN/$name" ]; then
+            printf '\n===BEGIN_CSV:%s===\n' "$name"
+            cat "$TMP_RUN/$name"
+            printf '===END_CSV:%s===\n' "$name"
+        fi
+    done
+    rm -rf -- "$TMP_RUN"
+    echo "===== BENCHMARK EXIT STATUS: $status ====="
+    exit "$status"
+}
+trap finish 0
+host=$(hostname)
+echo "===== CLUSTER ENVIRONMENT ====="
+date; hostname; whoami; uname -a; lscpu; free -h
+mpirun --version
+echo "PBS JOB: ${PBS_JOBID:-unknown}"
+cat "$PBS_NODEFILE"
+test "$(wc -l < "$PBS_NODEFILE")" -ge 8
+mpirun -np 8 hostname
+# Keep the same MPI launcher and default pinning policy as the smoke tests.
+# No Open MPI oversubscription options are used.
+I_MPI_DEBUG=4 mpirun -np 8 ./week5/grid_matmul 8 12 16 2 2 2 4 > "$TMP_RUN/check.log"
+cat "$TMP_RUN/check.log"
+grep -q '^Correctness: PASS' "$TMP_RUN/check.log"
+# Each MPI run must return successfully and produce one correct metric row.
+run_metric() {
+    marker=$1; shift
+    if ! mpirun "$@" > "$TMP_RUN/run.log" 2> "$TMP_RUN/run.err"; then
+        cat "$TMP_RUN/run.log" "$TMP_RUN/run.err" >&2
+        return 1
+    fi
+    if [ -s "$TMP_RUN/run.err" ]; then cat "$TMP_RUN/run.err" >&2; fi
+    metric=$(awk -F, -v marker="$marker" '$1==marker {line=$0; n++} END {if(n!=1) exit 1; print line}' "$TMP_RUN/run.log") || { cat "$TMP_RUN/run.log" >&2; return 1; }
+    metric=${metric#*,}
+}
+stamp() { date -u +%Y-%m-%dT%H:%M:%SZ; }
+base() {
+    alg=$1; n=$2; p=$3; trial=$4
+    echo "baseline $alg n=$n p=$p trial=$trial (0=warmup)"
+    run_metric METRIC_CSV -np "$p" ./week3/week3_matmul "$alg" "$n"
+    printf '%s\n' "$metric" | awk -F, -v a="$alg" -v n="$n" -v p="$p" -v t="$trial" -v ts="$(stamp)" -v h="$host" 'BEGIN{OFS=","} NF!=16 || $1!=a || $2!=n || $3!=p || $4!=1 {exit 1} t>0 {printf "%s,%s,%s,%s,%s,%s",ts,h,$1,$2,$3,t; for(i=4;i<=NF;i++) printf ",%s",$i; printf "\n"}' >> "$TMP_RUN/baselines.csv"
+}
+layer() {
+    n=$1; q=$2; c=$3; trial=$4; p=$((q*q*c))
+    echo "layered n=$n q=$q c=$c p=$p trial=$trial (0=warmup)"
+    run_metric LAYERED_CSV -np "$p" ./week4/layered_matmul "$n" "$q" "$c"
+    printf '%s\n' "$metric" | awk -F, -v n="$n" -v q="$q" -v c="$c" -v p="$p" -v t="$trial" -v ts="$(stamp)" 'NF!=13 || $1!=n || $2!=q || $3!=c || $4!=p || $5!=1 {exit 1} t>0 {printf "%s,%s,%s,%s,%s,%s",ts,$1,$2,$3,$4,t; for(i=5;i<=NF;i++) printf ",%s",$i; printf "\n"}' >> "$TMP_RUN/layered.csv"
+}
+grid() {
+    out=$1; trial=$2; m=$3; n=$4; k=$5; r=$6; c=$7; l=$8; panel=$9
+    p=$((r*c*l))
+    echo "grid $m,$n,$k $r,$c,$l p=$p trial=$trial (0=warmup)"
+    run_metric GRID_CSV -np "$p" ./week5/grid_matmul "$m" "$n" "$k" "$r" "$c" "$l" "$panel"
+    printf '%s\n' "$metric" | awk -F, -v m="$m" -v n="$n" -v k="$k" -v r="$r" -v c="$c" -v l="$l" -v b="$panel" -v p="$p" -v t="$trial" -v ts="$(stamp)" -v h="$host" 'NF!=20 || $1!=m || $2!=n || $3!=k || $4!=r || $5!=c || $6!=l || $7!=b || $8!=p || $9!=1 {exit 1} t>0 {print ts "," h ",mpirun,," t "," $0}' >> "$TMP_RUN/$out"
+}
+echo "===== EXPERIMENT 1: ROW AND BLOCK ====="
+printf '%s\n' 'utc_timestamp,host,algorithm,n,processes,trial,correct,sequential_s,total_s,max_distribution_s,max_broadcast_s,max_compute_s,max_collection_s,max_communicator_setup_s,mean_distribution_s,mean_broadcast_s,mean_compute_s,mean_collection_s,mean_communicator_setup_s' > "$TMP_RUN/baselines.csv"
+for n in 256 512 1024; do
+    for p in 1 2 4; do
+        for t in 0 1 2 3 4 5; do base row "$n" "$p" "$t"; done
+    done
+    for p in 1 4; do
+        for t in 0 1 2 3 4 5; do base block "$n" "$p" "$t"; done
+    done
+done
+echo "===== EXPERIMENT 2: FIXED P=4 ====="
+printf '%s\n' 'utc_timestamp,host,launcher,launcher_flags,trial,m,n,k,pr,pc,layers,panel,processes,correct,max_error,kernel_s,setup_s,generation_s,broadcast_s,compute_s,reduction_s,broadcast_bytes,reduction_bytes,max_buffer_bytes,aggregate_buffer_bytes' > "$TMP_RUN/fixed_p4.csv"
+grid fixed_p4.csv 0 1024 512 1024 1 2 2 64
+grid fixed_p4.csv 0 1024 1024 1024 2 1 2 64
+grid fixed_p4.csv 0 512 512 512 2 1 2 64
+grid fixed_p4.csv 0 1024 512 1024 2 1 2 64
+grid fixed_p4.csv 0 512 1024 1024 2 2 1 64
+grid fixed_p4.csv 0 1024 512 1024 2 2 1 64
+grid fixed_p4.csv 0 512 1024 1024 2 1 2 64
+grid fixed_p4.csv 0 1024 1024 1024 2 2 1 64
+grid fixed_p4.csv 0 1024 1024 1024 1 2 2 64
+grid fixed_p4.csv 0 512 512 512 2 2 1 64
+grid fixed_p4.csv 0 512 512 512 1 2 2 64
+grid fixed_p4.csv 0 512 1024 1024 1 2 2 64
+grid fixed_p4.csv 1 512 1024 1024 1 2 2 64
+grid fixed_p4.csv 1 512 512 512 1 2 2 64
+grid fixed_p4.csv 1 512 1024 1024 2 2 1 64
+grid fixed_p4.csv 1 1024 1024 1024 2 2 1 64
+grid fixed_p4.csv 1 512 1024 1024 2 1 2 64
+grid fixed_p4.csv 1 1024 512 1024 2 2 1 64
+grid fixed_p4.csv 1 1024 512 1024 2 1 2 64
+grid fixed_p4.csv 1 1024 1024 1024 2 1 2 64
+grid fixed_p4.csv 1 1024 512 1024 1 2 2 64
+grid fixed_p4.csv 1 512 512 512 2 1 2 64
+grid fixed_p4.csv 1 1024 1024 1024 1 2 2 64
+grid fixed_p4.csv 1 512 512 512 2 2 1 64
+grid fixed_p4.csv 2 1024 1024 1024 2 1 2 64
+grid fixed_p4.csv 2 1024 1024 1024 1 2 2 64
+grid fixed_p4.csv 2 512 1024 1024 2 1 2 64
+grid fixed_p4.csv 2 512 512 512 2 2 1 64
+grid fixed_p4.csv 2 1024 512 1024 1 2 2 64
+grid fixed_p4.csv 2 512 1024 1024 2 2 1 64
+grid fixed_p4.csv 2 1024 1024 1024 2 2 1 64
+grid fixed_p4.csv 2 512 512 512 2 1 2 64
+grid fixed_p4.csv 2 512 512 512 1 2 2 64
+grid fixed_p4.csv 2 512 1024 1024 1 2 2 64
+grid fixed_p4.csv 2 1024 512 1024 2 1 2 64
+grid fixed_p4.csv 2 1024 512 1024 2 2 1 64
+grid fixed_p4.csv 3 1024 1024 1024 2 1 2 64
+grid fixed_p4.csv 3 1024 1024 1024 2 2 1 64
+grid fixed_p4.csv 3 512 1024 1024 2 2 1 64
+grid fixed_p4.csv 3 1024 512 1024 2 1 2 64
+grid fixed_p4.csv 3 512 512 512 2 2 1 64
+grid fixed_p4.csv 3 512 1024 1024 1 2 2 64
+grid fixed_p4.csv 3 512 512 512 2 1 2 64
+grid fixed_p4.csv 3 512 512 512 1 2 2 64
+grid fixed_p4.csv 3 512 1024 1024 2 1 2 64
+grid fixed_p4.csv 3 1024 512 1024 1 2 2 64
+grid fixed_p4.csv 3 1024 512 1024 2 2 1 64
+grid fixed_p4.csv 3 1024 1024 1024 1 2 2 64
+grid fixed_p4.csv 4 1024 512 1024 1 2 2 64
+grid fixed_p4.csv 4 512 1024 1024 2 1 2 64
+grid fixed_p4.csv 4 1024 512 1024 2 1 2 64
+grid fixed_p4.csv 4 1024 1024 1024 2 1 2 64
+grid fixed_p4.csv 4 512 1024 1024 2 2 1 64
+grid fixed_p4.csv 4 512 1024 1024 1 2 2 64
+grid fixed_p4.csv 4 1024 1024 1024 1 2 2 64
+grid fixed_p4.csv 4 512 512 512 2 1 2 64
+grid fixed_p4.csv 4 1024 1024 1024 2 2 1 64
+grid fixed_p4.csv 4 512 512 512 2 2 1 64
+grid fixed_p4.csv 4 1024 512 1024 2 2 1 64
+grid fixed_p4.csv 4 512 512 512 1 2 2 64
+grid fixed_p4.csv 5 512 1024 1024 2 2 1 64
+grid fixed_p4.csv 5 512 512 512 2 2 1 64
+grid fixed_p4.csv 5 512 1024 1024 1 2 2 64
+grid fixed_p4.csv 5 1024 1024 1024 2 2 1 64
+grid fixed_p4.csv 5 512 1024 1024 2 1 2 64
+grid fixed_p4.csv 5 512 512 512 2 1 2 64
+grid fixed_p4.csv 5 1024 1024 1024 1 2 2 64
+grid fixed_p4.csv 5 1024 512 1024 1 2 2 64
+grid fixed_p4.csv 5 1024 512 1024 2 1 2 64
+grid fixed_p4.csv 5 1024 512 1024 2 2 1 64
+grid fixed_p4.csv 5 512 512 512 1 2 2 64
+grid fixed_p4.csv 5 1024 1024 1024 2 1 2 64
+echo "===== EXPERIMENT 3: LAYERED ====="
+printf '%s\n' 'utc_timestamp,n,q,layers,processes,trial,correct,sequential_s,mpi_total_s,max_distribution_s,max_panel_broadcasts_s,max_compute_s,max_interlayer_reduce_s,max_collection_s,max_communicator_setup_s' > "$TMP_RUN/layered.csv"
+for n in 256 512 1024; do
+    for c in 1 2; do
+        for t in 0 1 2 3 4 5; do layer "$n" 2 "$c" "$t"; done
+    done
+done
+echo "===== EXPERIMENT 4: FIXED P=8 ====="
+printf '%s\n' 'utc_timestamp,host,launcher,launcher_flags,trial,m,n,k,pr,pc,layers,panel,processes,correct,max_error,kernel_s,setup_s,generation_s,broadcast_s,compute_s,reduction_s,broadcast_bytes,reduction_bytes,max_buffer_bytes,aggregate_buffer_bytes' > "$TMP_RUN/fixed_p8.csv"
+grid fixed_p8.csv 0 1024 512 1024 2 4 1 64
+grid fixed_p8.csv 0 512 1024 1024 2 4 1 64
+grid fixed_p8.csv 0 512 1024 1024 4 2 1 64
+grid fixed_p8.csv 0 1024 512 1024 4 2 1 64
+grid fixed_p8.csv 0 512 1024 1024 2 2 2 64
+grid fixed_p8.csv 0 1024 1024 1024 2 2 2 64
+grid fixed_p8.csv 0 1024 512 1024 2 2 2 64
+grid fixed_p8.csv 0 1024 1024 1024 2 4 1 64
+grid fixed_p8.csv 0 1024 1024 1024 4 2 1 64
+grid fixed_p8.csv 1 512 1024 1024 2 4 1 64
+grid fixed_p8.csv 1 512 1024 1024 2 2 2 64
+grid fixed_p8.csv 1 512 1024 1024 4 2 1 64
+grid fixed_p8.csv 1 1024 1024 1024 2 2 2 64
+grid fixed_p8.csv 1 1024 512 1024 2 4 1 64
+grid fixed_p8.csv 1 1024 1024 1024 4 2 1 64
+grid fixed_p8.csv 1 1024 512 1024 2 2 2 64
+grid fixed_p8.csv 1 1024 512 1024 4 2 1 64
+grid fixed_p8.csv 1 1024 1024 1024 2 4 1 64
+grid fixed_p8.csv 2 1024 512 1024 4 2 1 64
+grid fixed_p8.csv 2 1024 512 1024 2 2 2 64
+grid fixed_p8.csv 2 1024 1024 1024 2 4 1 64
+grid fixed_p8.csv 2 1024 1024 1024 2 2 2 64
+grid fixed_p8.csv 2 512 1024 1024 2 2 2 64
+grid fixed_p8.csv 2 1024 512 1024 2 4 1 64
+grid fixed_p8.csv 2 512 1024 1024 4 2 1 64
+grid fixed_p8.csv 2 1024 1024 1024 4 2 1 64
+grid fixed_p8.csv 2 512 1024 1024 2 4 1 64
+grid fixed_p8.csv 3 512 1024 1024 4 2 1 64
+grid fixed_p8.csv 3 512 1024 1024 2 2 2 64
+grid fixed_p8.csv 3 1024 1024 1024 4 2 1 64
+grid fixed_p8.csv 3 1024 512 1024 2 2 2 64
+grid fixed_p8.csv 3 1024 1024 1024 2 4 1 64
+grid fixed_p8.csv 3 1024 1024 1024 2 2 2 64
+grid fixed_p8.csv 3 1024 512 1024 2 4 1 64
+grid fixed_p8.csv 3 512 1024 1024 2 4 1 64
+grid fixed_p8.csv 3 1024 512 1024 4 2 1 64
+grid fixed_p8.csv 4 1024 512 1024 2 4 1 64
+grid fixed_p8.csv 4 512 1024 1024 4 2 1 64
+grid fixed_p8.csv 4 1024 1024 1024 2 2 2 64
+grid fixed_p8.csv 4 512 1024 1024 2 2 2 64
+grid fixed_p8.csv 4 1024 512 1024 2 2 2 64
+grid fixed_p8.csv 4 1024 512 1024 4 2 1 64
+grid fixed_p8.csv 4 1024 1024 1024 2 4 1 64
+grid fixed_p8.csv 4 512 1024 1024 2 4 1 64
+grid fixed_p8.csv 4 1024 1024 1024 4 2 1 64
+grid fixed_p8.csv 5 1024 1024 1024 2 4 1 64
+grid fixed_p8.csv 5 512 1024 1024 2 2 2 64
+grid fixed_p8.csv 5 512 1024 1024 4 2 1 64
+grid fixed_p8.csv 5 1024 1024 1024 2 2 2 64
+grid fixed_p8.csv 5 512 1024 1024 2 4 1 64
+grid fixed_p8.csv 5 1024 512 1024 4 2 1 64
+grid fixed_p8.csv 5 1024 512 1024 2 4 1 64
+grid fixed_p8.csv 5 1024 1024 1024 4 2 1 64
+grid fixed_p8.csv 5 1024 512 1024 2 2 2 64
+test "$(wc -l < "$TMP_RUN/baselines.csv")" -eq 76
+test "$(wc -l < "$TMP_RUN/fixed_p4.csv")" -eq 61
+test "$(wc -l < "$TMP_RUN/layered.csv")" -eq 31
+test "$(wc -l < "$TMP_RUN/fixed_p8.csv")" -eq 46
+echo "===== ALL 210 BENCHMARK TRIALS COMPLETED ====="

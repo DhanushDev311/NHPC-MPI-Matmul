@@ -1,0 +1,54 @@
+Verified: 210 cluster + 165 local = 375 trials; 75 configurations; all correct.
+CSV sections exactly match PBS log. Week 5 errors all zero; payload/buffer values match analytical planner.
+
+baselines: 75 trials, 15 configurations
+algorithm=block n=1024 processes=1 median=638.955 ms; range=636.527..757.509 ms; CV=8.05%; local/cluster=1.266x; MPI strong scaling=1.000x
+algorithm=block n=1024 processes=4 median=189.614 ms; range=182.771..212.643 ms; CV=7.78%; local/cluster=1.797x; MPI strong scaling=3.370x
+algorithm=block n=256 processes=1 median=21.879 ms; range=19.492..24.504 ms; CV=8.09%; local/cluster=0.560x; MPI strong scaling=1.000x
+algorithm=block n=256 processes=4 median=7.070 ms; range=6.714..7.896 ms; CV=6.18%; local/cluster=1.080x; MPI strong scaling=3.095x
+algorithm=block n=512 processes=1 median=140.914 ms; range=120.350..141.337 ms; CV=6.89%; local/cluster=0.619x; MPI strong scaling=1.000x
+algorithm=block n=512 processes=4 median=33.219 ms; range=32.917..42.402 ms; CV=11.77%; local/cluster=1.414x; MPI strong scaling=4.242x
+algorithm=row n=1024 processes=1 median=620.547 ms; range=616.153..734.094 ms; CV=8.02%; local/cluster=1.180x; MPI strong scaling=1.000x
+algorithm=row n=1024 processes=2 median=314.583 ms; range=313.481..316.066 ms; CV=0.35%; local/cluster=1.585x; MPI strong scaling=1.973x
+algorithm=row n=1024 processes=4 median=204.308 ms; range=172.751..204.694 ms; CV=7.14%; local/cluster=1.746x; MPI strong scaling=3.037x
+algorithm=row n=256 processes=1 median=19.355 ms; range=19.172..21.976 ms; CV=6.59%; local/cluster=0.554x; MPI strong scaling=1.000x
+algorithm=row n=256 processes=2 median=10.780 ms; range=10.512..11.180 ms; CV=2.31%; local/cluster=0.950x; MPI strong scaling=1.795x
+algorithm=row n=256 processes=4 median=5.824 ms; range=5.748..6.810 ms; CV=7.39%; local/cluster=1.221x; MPI strong scaling=3.323x
+algorithm=row n=512 processes=1 median=111.299 ms; range=111.106..130.927 ms; CV=7.63%; local/cluster=0.725x; MPI strong scaling=1.000x
+algorithm=row n=512 processes=2 median=67.156 ms; range=57.312..72.920 ms; CV=8.49%; local/cluster=0.832x; MPI strong scaling=1.657x
+algorithm=row n=512 processes=4 median=30.435 ms; range=30.160..34.875 ms; CV=6.48%; local/cluster=1.401x; MPI strong scaling=3.657x
+
+layered: 30 trials, 6 configurations
+n=1024 q=2 layers=1 processes=4 median=176.325 ms; range=175.663..198.023 ms; CV=5.39%; local/cluster=1.671x
+n=1024 q=2 layers=2 processes=8 median=102.293 ms; range=101.796..119.316 ms; CV=7.23%; local/cluster=2.614x
+n=256 q=2 layers=1 processes=4 median=6.597 ms; range=6.054..8.019 ms; CV=13.03%; local/cluster=1.281x
+n=256 q=2 layers=2 processes=8 median=4.162 ms; range=3.994..4.517 ms; CV=5.25%; local/cluster=1.526x
+n=512 q=2 layers=1 processes=4 median=31.172 ms; range=30.898..35.764 ms; CV=7.82%; local/cluster=1.452x
+n=512 q=2 layers=2 processes=8 median=17.275 ms; range=16.536..19.970 ms; CV=7.51%; local/cluster=2.169x
+
+fixed_p4: 60 trials, 12 configurations
+m=1024 n=1024 k=1024 pr=1 pc=2 layers=2 panel=64 processes=4 median=232.724 ms; range=199.712..240.092 ms; CV=7.59%; local/cluster=1.361x; payload=16.000 MiB; buffers=8.750 MiB
+m=1024 n=1024 k=1024 pr=2 pc=1 layers=2 panel=64 processes=4 median=209.448 ms; range=197.897..234.156 ms; CV=7.80%; local/cluster=1.492x; payload=16.000 MiB; buffers=8.750 MiB
+m=1024 n=1024 k=1024 pr=2 pc=2 layers=1 panel=64 processes=4 median=235.745 ms; range=213.114..256.123 ms; CV=6.72%; local/cluster=1.507x; payload=16.000 MiB; buffers=4.500 MiB
+m=1024 n=512 k=1024 pr=1 pc=2 layers=2 panel=64 processes=4 median=121.329 ms; range=111.950..132.953 ms; CV=7.40%; local/cluster=1.511x; payload=12.000 MiB; buffers=4.625 MiB
+m=1024 n=512 k=1024 pr=2 pc=1 layers=2 panel=64 processes=4 median=129.839 ms; range=84.921..132.613 ms; CV=16.81%; local/cluster=1.258x; payload=8.000 MiB; buffers=4.500 MiB
+m=1024 n=512 k=1024 pr=2 pc=2 layers=1 panel=64 processes=4 median=133.316 ms; range=129.622..148.651 ms; CV=5.63%; local/cluster=1.371x; payload=12.000 MiB; buffers=2.375 MiB
+m=512 n=1024 k=1024 pr=1 pc=2 layers=2 panel=64 processes=4 median=122.357 ms; range=116.437..132.646 ms; CV=5.23%; local/cluster=1.270x; payload=8.000 MiB; buffers=4.500 MiB
+m=512 n=1024 k=1024 pr=2 pc=1 layers=2 panel=64 processes=4 median=115.846 ms; range=106.676..131.602 ms; CV=7.96%; local/cluster=1.374x; payload=12.000 MiB; buffers=4.625 MiB
+m=512 n=1024 k=1024 pr=2 pc=2 layers=1 panel=64 processes=4 median=124.445 ms; range=121.012..128.380 ms; CV=2.21%; local/cluster=1.478x; payload=12.000 MiB; buffers=2.375 MiB
+m=512 n=512 k=512 pr=1 pc=2 layers=2 panel=64 processes=4 median=39.708 ms; range=22.681..42.317 ms; CV=22.11%; local/cluster=1.348x; payload=4.000 MiB; buffers=2.375 MiB
+m=512 n=512 k=512 pr=2 pc=1 layers=2 panel=64 processes=4 median=38.919 ms; range=37.685..41.673 ms; CV=4.53%; local/cluster=1.172x; payload=4.000 MiB; buffers=2.375 MiB
+m=512 n=512 k=512 pr=2 pc=2 layers=1 panel=64 processes=4 median=39.030 ms; range=23.490..42.463 ms; CV=20.98%; local/cluster=1.428x; payload=4.000 MiB; buffers=1.250 MiB
+
+fixed_p8: 45 trials, 9 configurations
+m=1024 n=1024 k=1024 pr=2 pc=2 layers=2 panel=64 processes=8 median=131.060 ms; range=123.837..150.920 ms; CV=7.86%; payload=24.000 MiB; buffers=4.500 MiB
+m=1024 n=1024 k=1024 pr=2 pc=4 layers=1 panel=64 processes=8 median=147.590 ms; range=131.527..149.473 ms; CV=6.04%; payload=32.000 MiB; buffers=2.375 MiB
+m=1024 n=1024 k=1024 pr=4 pc=2 layers=1 panel=64 processes=8 median=133.309 ms; range=130.900..150.432 ms; CV=5.88%; payload=32.000 MiB; buffers=2.375 MiB
+m=1024 n=512 k=1024 pr=2 pc=2 layers=2 panel=64 processes=8 median=75.977 ms; range=74.493..88.361 ms; CV=7.74%; payload=16.000 MiB; buffers=2.375 MiB
+m=1024 n=512 k=1024 pr=2 pc=4 layers=1 panel=64 processes=8 median=77.574 ms; range=74.140..86.700 ms; CV=6.11%; payload=28.000 MiB; buffers=1.312 MiB
+m=1024 n=512 k=1024 pr=4 pc=2 layers=1 panel=64 processes=8 median=76.929 ms; range=75.759..79.528 ms; CV=1.88%; payload=20.000 MiB; buffers=1.250 MiB
+m=512 n=1024 k=1024 pr=2 pc=2 layers=2 panel=64 processes=8 median=75.202 ms; range=70.907..75.572 ms; CV=2.65%; payload=16.000 MiB; buffers=2.375 MiB
+m=512 n=1024 k=1024 pr=2 pc=4 layers=1 panel=64 processes=8 median=77.063 ms; range=76.301..77.600 ms; CV=0.80%; payload=20.000 MiB; buffers=1.250 MiB
+m=512 n=1024 k=1024 pr=4 pc=2 layers=1 panel=64 processes=8 median=76.228 ms; range=73.126..85.857 ms; CV=6.21%; payload=28.000 MiB; buffers=1.312 MiB
+
+Phase maxima can overlap and are not additive. Payload is a model, not measured network bytes. All cluster runs single node.

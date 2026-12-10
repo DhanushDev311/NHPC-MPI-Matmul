@@ -1,0 +1,14 @@
+CONSOLIDATED TECHNICAL PROJECT — BT2024155 — 4 DECEMBER 2026
+
+455 verified performance records: 165 local custom + 210 cluster custom + 80 official-library.
+
+1. Read README.md, docs/CLUSTER_VERIFIED_RESULTS.md and docs/OFFICIAL_COSMA_RESULTS.md.
+2. From the project root run these offline checks (Python 3.6+, no MPI required):
+   python3 scripts/analyze_final.py
+   python3 scripts/analyze_cluster.py
+   python3 scripts/analyze_cosma.py
+3. Raw local, PBS cluster and official library records are preserved. No further benchmark runs are required for the current scope.
+4. Upstream reproduction instructions and source patch: docs/CLUSTER_AND_COSMA.md.
+5. For an optional live custom demonstration, build and run the existing test scripts with a suitable MPI installation.
+
+IMPORTANT: Final_Report.pdf is the two-page project report. All current cluster experiments were single-node. Official COSMA is v2.5.1 with a startup patch, not a full SC19 reproduction.

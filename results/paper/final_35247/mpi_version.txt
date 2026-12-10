@@ -1,0 +1,2 @@
+Intel(R) MPI Library for Linux* OS, Version 2018 Update 2 Build 20180125 (id: 18157)
+Copyright 2003-2018 Intel Corporation.

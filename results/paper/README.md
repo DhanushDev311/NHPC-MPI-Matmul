@@ -1,0 +1,1 @@
+Official COSMA v2.5.1 with a one-line startup patch vs MKL ScaLAPACK: PBS job 35247. Raw evidence in final_35247; derived results in analysis. See ../../docs/OFFICIAL_COSMA_RESULTS.md. No full upstream checkout or patched executable is included; original failing executables are retained only as evidence.
